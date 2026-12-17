@@ -44,6 +44,8 @@
 <p>
     <a asp-action="Create">@Locals["Create New"]</a>
 </p>
+@* Ajouter le jeton antifalsification permet de sécuriser les requêtes POST AJAX. *@
+@Html.AntiForgeryToken()
 <table class="table" id="tasksTable">
     <thead>
         <tr>
@@ -69,14 +71,20 @@
                     @Html.DisplayFor(modelItem => item.Name)
                 </td>
                 <td>
-                    @if (item.CompletionDate != null)
+                    <!-- Compléter une tâche -->
+                    @if (item.CompletionDate == null)
                     {
-                        <b>@item.CompletionDate?.ToShortDateString()</b>
-                        
+                        <button type="button"
+                                class="btn btn-primary complete"
+                                data-id="@item.Id">
+                            Complete
+                        </button>
                     }
                     else
                     {
-                        <button type="button" class="btn btn-primary complete" taskId="@item.Id">@Locals["Complete"]</button>
+                        <strong>
+                            @item.CompletionDate.Value.ToShortDateString()
+                        </strong>
                     }
 
                 </td>

@@ -78,9 +78,27 @@ namespace RevisionFinDeSession.Controllers
         }
 
         // TODO: Ajouter une méthode Complete pour marquer une tâche comme complétée et retourner un JsonResult
-        
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Complete(int id)
+        {
+            var myTask = await _context.MyTasks.FindAsync(id);
+
+            if (myTask == null)
+            {
+                return NotFound();
+            }
+
+            myTask.CompletionDate = DateTime.Now;
+
+            await _context.SaveChangesAsync();
+
+            return Json(
+                myTask.CompletionDate.Value.ToShortDateString()
+            );
+        }
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
-        
-        
+
+
     }
 }
