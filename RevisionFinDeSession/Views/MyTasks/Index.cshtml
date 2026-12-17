@@ -81,7 +81,7 @@
     </script>
 }
 
-<h1>Index</h1>
+<h1>@Locals["Index"]</h1>
 
 <p>
     <a asp-action="Create">@Locals["Create New"]</a>
@@ -119,7 +119,7 @@
                         <button type="button"
                                 class="btn btn-primary complete"
                                 data-id="@item.Id">
-                            Complete
+                            @Locals["Complete"]
                         </button>
                     }
                     else
