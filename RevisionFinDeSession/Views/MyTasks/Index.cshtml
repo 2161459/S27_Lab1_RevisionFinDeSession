@@ -28,7 +28,27 @@
         // TODO: Ajouter un appel AJAX de type get pour compléter une tâche lorsque l'on clique sur le bouton Complete
         // TODO: Il faut également retirer le bouton Complete et le remplacer par la date de complétion de la tâche
         // Note: La date de complétion doit être affichée en format court et en gras. La méthode toLocaleDateString() de la classe Date va être utile.
+                $(".complete").on("click", function () {
 
+            let button = $(this);
+
+            let id = button.data("id");
+
+            $.post(
+                '@Url.Action("Complete", "MyTasks")',
+                {
+                    id: id,
+                    __RequestVerificationToken:
+                        $('input[name="__RequestVerificationToken"]').val()
+                },
+                function (date) {
+
+                    button.parent().text(date);
+
+                }
+            );
+
+        });
 
 
         // TODO: Ajouter un appel AJAX de type get pour effacer une tâche lorsque l'on clique sur le bouton Delete
