@@ -98,7 +98,23 @@ namespace RevisionFinDeSession.Controllers
             );
         }
         // TODO: Ajouter une méthode Delete pour supprimer une tâche
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var myTask = await _context.MyTasks.FindAsync(id);
 
+            if (myTask == null)
+            {
+                return NotFound();
+            }
+
+            _context.MyTasks.Remove(myTask);
+
+            await _context.SaveChangesAsync();
+
+            return Ok();
+        }
 
     }
 }
