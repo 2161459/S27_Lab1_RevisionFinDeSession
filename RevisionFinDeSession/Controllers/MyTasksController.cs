@@ -4,6 +4,9 @@ using Microsoft.EntityFrameworkCore;
 using RevisionFinDeSession.Data;
 using RevisionFinDeSession.Models;
 
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+
 namespace RevisionFinDeSession.Controllers
 {
     public class MyTasksController : Controller
@@ -23,8 +26,26 @@ namespace RevisionFinDeSession.Controllers
         }
 
         // GET: Taches/Create
+
+        //Modifier Create GET pour Ajouter les SelectLists*
         public IActionResult Create()
         {
+            //Avec ViewBag
+            ViewBag.Projects = new SelectList(
+                _context.Projects,
+                "Id",
+                "Name"
+                );
+
+            //Avec ViewData
+            //ViewData["ProjectId"] = new SelectList(
+            //    _context.Projects, 
+            //    "Id", 
+            //    "Name"
+
+            //   );
+
+
             return View();
         }
 
@@ -41,6 +62,13 @@ namespace RevisionFinDeSession.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+            //Ajouter les SelectLists pour le cas où le modèle n'est pas valide
+            ViewBag.Projects = new SelectList(
+                 _context.Projects,
+                 "Id",
+                 "Name",
+                 tache.ProjectId
+    );
             return View(tache);
         }
 
