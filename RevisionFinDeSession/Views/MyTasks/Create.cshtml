@@ -24,10 +24,11 @@
             </div>
 
             <div class="form-group">
-                <label asp-for="ProjectId"
+                @* //Pour que cette dernière traduction s'affiche, retire le texte Project *@
+@*                 <label asp-for="ProjectId"
                        class="control-label">
                     Project
-                </label>
+                </label> *@
 
                 <select asp-for="ProjectId"
                         asp-items="ViewBag.Projects"
